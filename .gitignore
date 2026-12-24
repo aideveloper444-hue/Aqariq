@@ -1,0 +1,33 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Secrets
+.env
+*.env.local
+*.keystore
+*.jks
+key.properties
+
+# Node / Next
+admin/node_modules/
+admin/.next/
+admin/out/
+
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+
+# Database backups
+*.db.bak*
+*.sqlite

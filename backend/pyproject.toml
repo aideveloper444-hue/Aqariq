@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP", "N"]
+ignore = ["B008", "S101", "N818", "UP017", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "E402", "N817"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning:app.*"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "alembic"]

@@ -1,0 +1,45 @@
+# Local/staging stack: PostgreSQL + PostGIS, Redis (rate limits), API, admin web.
+# Secrets come from a .env file next to this compose file (see backend/.env.example).
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: aqariq
+      POSTGRES_USER: aqariq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aqariq"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  api:
+    build: ./backend
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    environment:
+      AQARIQ_ENV: ${AQARIQ_ENV:-development}
+      AQARIQ_DATABASE_URL: postgresql+psycopg://aqariq:${POSTGRES_PASSWORD}@db:5432/aqariq
+      AQARIQ_SECRET_KEY: ${AQARIQ_SECRET_KEY:?set AQARIQ_SECRET_KEY}
+      AQARIQ_RATE_LIMIT_STORAGE: redis://redis:6379
+      AQARIQ_CORS_ORIGINS: '["http://localhost:3000"]'
+      AQARIQ_ANTHROPIC_API_KEY: ${AQARIQ_ANTHROPIC_API_KEY:-}
+      AQARIQ_OTP_DELIVERY: ${AQARIQ_OTP_DELIVERY:-console}
+      AQARIQ_PAYMENT_PROVIDER: ${AQARIQ_PAYMENT_PROVIDER:-sandbox}
+    ports: ["8000:8000"]
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+volumes:
+  pgdata:

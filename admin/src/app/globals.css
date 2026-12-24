@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Aqariq brand tokens */
+:root {
+  --navy: #101c2c;
+  --royal: #244b70;
+  --emerald: #16a36a;
+  --gold: #c79b43;
+  --danger: #d94b4b;
+  --surface: #ffffff;
+  --alt: #f4f6f8;
+  --line: #e3e7ec;
+  --ink: #14202e;
+  --muted: #5d6b7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --royal: #6e9cc9;
+    --emerald: #2cc184;
+    --gold: #d9b266;
+    --danger: #ef6b6b;
+    --surface: #172638;
+    --alt: #101c2c;
+    --line: #2a3d55;
+    --ink: #eaf0f6;
+    --muted: #9aabbd;
+  }
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-royal: var(--royal);
+  --color-emerald: var(--emerald);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-surface: var(--surface);
+  --color-alt: var(--alt);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background: var(--alt);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+}
+
+select.aq-input, input.aq-input, textarea.aq-input {
+  color-scheme: light dark;
+}
